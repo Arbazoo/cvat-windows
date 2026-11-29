@@ -19,8 +19,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/favicon.png" type="image/png">
   <link rel="preload" href="./assets/sora.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./site.css?v=2">
-  <script src="./site.js?v=2" defer></script>
+  <link rel="stylesheet" href="./site.css?v=3">
+  <script src="./site.js?v=3" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -73,39 +73,77 @@
 
       <figure class="gallery">
         <div class="gallery-tiles" role="group" aria-label="Examples of annotated images, point clouds, and video" tabindex="0">
-          <div class="tile">
-            <img src="https://cdn.prod.website-files.com/62bebfb83044de7f13ae257e/6a3034a737d81a6bc035e28d_Group%2012089.webp" alt="An X-ray with a contour around a knee and an annotation review comment">
-          </div>
-          <div class="tile-stack tile-stack-solar">
-            <div class="tile">
-              <img src="https://cdn.prod.website-files.com/62bebfb83044de7f13ae257e/6a399240e1dac340f6be4f6c_40a58b7ef3feffe6f2a0ffd0bcecf98c_roofs_solar_hero_home-p-500.webp" alt="Aerial imagery with annotations marking rooftop solar panels">
+          <div class="gallery-track" id="gallery-track">
+            <div class="gallery-sequence">
+              <div class="tile">
+                <img src="https://cdn.prod.website-files.com/62bebfb83044de7f13ae257e/6a3034a737d81a6bc035e28d_Group%2012089.webp" alt="An X-ray with a contour around a knee and an annotation review comment">
+              </div>
+              <div class="tile-stack tile-stack-solar">
+                <div class="tile">
+                  <img src="https://cdn.prod.website-files.com/62bebfb83044de7f13ae257e/6a399240e1dac340f6be4f6c_40a58b7ef3feffe6f2a0ffd0bcecf98c_roofs_solar_hero_home-p-500.webp" alt="Aerial imagery with annotations marking rooftop solar panels">
+                </div>
+                <div class="tile tile-interface">
+                  <img src="https://cdn.prod.website-files.com/62bebfb83044de7f13ae257e/6a3034a77c796000ca19f3b3_Untitled.svg" alt="Quality control settings for a CVAT task">
+                </div>
+              </div>
+              <div class="tile">
+                <img src="https://cdn.prod.website-files.com/62bebfb83044de7f13ae257e/6a352ddeabb7d1b77da6b204_Group%2012101%20(1).webp" alt="A leaf with an orange segmentation outline around a damaged area">
+              </div>
+              <div class="tile-stack tile-stack-cloud">
+                <div class="tile tile-interface">
+                  <img src="https://cdn.prod.website-files.com/62bebfb83044de7f13ae257e/6a3034a7739f6f58c66d4544_Untitled%20(1).svg" alt="A chart comparing annotation speed across two tasks">
+                </div>
+                <div class="tile">
+                  <video muted loop playsinline preload="none" poster="./assets/point-cloud-poster.webp"
+                         data-src="https://pub-1b8d01dbb310489494b49cb3bc1b621e.r2.dev/Home_Hero/point%20cloud_hero_home_720.mp4"
+                         aria-label="Animated annotated LiDAR point cloud"></video>
+                </div>
+              </div>
+              <div class="tile tile-road">
+                <video muted loop playsinline preload="none" poster="./assets/road-tracking-poster.webp"
+                       data-src="https://pub-1b8d01dbb310489494b49cb3bc1b621e.r2.dev/Home_Hero/road%20tracking_horizontal_720.mp4"
+                       aria-label="Animated road footage showing tracking boxes on vehicles"></video>
+              </div>
+              <div class="tile-stack tile-stack-solar">
+                <div class="tile">
+                  <video muted loop playsinline preload="none" poster="./assets/tomato-tracking-poster.webp"
+                         data-src="https://pub-1b8d01dbb310489494b49cb3bc1b621e.r2.dev/Home_Hero/tomato%20tracking_720.mp4"
+                         aria-label="Tracking annotations on tomatoes in video"></video>
+                </div>
+                <div class="tile tile-interface">
+                  <img src="https://cdn.prod.website-files.com/62bebfb83044de7f13ae257e/6a3034a78a53994786b144fa_Frame%2012321.svg" alt="CVAT project interface example">
+                </div>
+              </div>
+              <div class="tile">
+                <img src="https://cdn.prod.website-files.com/62bebfb83044de7f13ae257e/6a44eaba04342d131f6c70e5_125b1e7f228f4ea984d68acfc19539fb_lpg%20storage%20tank_hero_home-p-500.webp" alt="Annotated industrial storage tanks">
+              </div>
+              <div class="tile-stack tile-stack-cloud">
+                <div class="tile tile-interface">
+                  <img src="https://cdn.prod.website-files.com/62bebfb83044de7f13ae257e/6a3034a9455e31ab527d4a65_Untitled%20(2).svg" alt="CVAT annotation interface example">
+                </div>
+                <div class="tile">
+                  <img src="https://cdn.prod.website-files.com/62bebfb83044de7f13ae257e/6a44ece21598210c906cd0e7_skeletons_hero_home-p-500.webp" alt="Pose annotations with keypoints and skeletons">
+                </div>
+              </div>
+              <div class="tile tile-interface">
+                <img src="https://cdn.prod.website-files.com/62bebfb83044de7f13ae257e/6abb97ceea898c682b994515_audio%20(1).svg" alt="An annotated audio waveform from CVAT.ai">
+              </div>
+              <div class="tile-stack tile-stack-solar">
+                <div class="tile">
+                  <video muted loop playsinline preload="none" poster="./assets/car-tracking-poster.webp"
+                         data-src="https://pub-1b8d01dbb310489494b49cb3bc1b621e.r2.dev/Home_Hero/Car%20tracking.mp4"
+                         aria-label="Vehicle tracking annotations in video"></video>
+                </div>
+                <div class="tile tile-interface">
+                  <img src="https://cdn.prod.website-files.com/62bebfb83044de7f13ae257e/6a352d3137860878001743dc_Frame%2012144%20(1)%201.svg" alt="CVAT video annotation interface example">
+                </div>
+              </div>
             </div>
-            <div class="tile tile-interface">
-              <img src="https://cdn.prod.website-files.com/62bebfb83044de7f13ae257e/6a3034a77c796000ca19f3b3_Untitled.svg" alt="Quality control settings for a CVAT task">
-            </div>
-          </div>
-          <div class="tile">
-            <img src="https://cdn.prod.website-files.com/62bebfb83044de7f13ae257e/6a352ddeabb7d1b77da6b204_Group%2012101%20(1).webp" alt="A leaf with an orange segmentation outline around a damaged area">
-          </div>
-          <div class="tile-stack tile-stack-cloud">
-            <div class="tile tile-interface">
-              <img src="https://cdn.prod.website-files.com/62bebfb83044de7f13ae257e/6a3034a7739f6f58c66d4544_Untitled%20(1).svg" alt="A chart comparing annotation speed across two tasks">
-            </div>
-            <div class="tile">
-              <video muted loop playsinline preload="none" poster="./assets/point-cloud-poster.webp"
-                     data-src="https://pub-1b8d01dbb310489494b49cb3bc1b621e.r2.dev/Home_Hero/point%20cloud_hero_home_720.mp4"
-                     aria-label="Animated annotated LiDAR point cloud"></video>
-            </div>
-          </div>
-          <div class="tile tile-road">
-            <video muted loop playsinline preload="none" poster="./assets/road-tracking-poster.webp"
-                   data-src="https://pub-1b8d01dbb310489494b49cb3bc1b621e.r2.dev/Home_Hero/road%20tracking_horizontal_720.mp4"
-                   aria-label="Animated road footage showing tracking boxes on vehicles"></video>
           </div>
         </div>
         <figcaption class="gallery-caption">
           <a href="https://www.cvat.ai/">Annotation examples from CVAT.ai <span aria-hidden="true">↗</span></a>
-          <button id="gallery-toggle" type="button" hidden>Play gallery</button>
+          <button id="gallery-toggle" type="button" aria-controls="gallery-track" hidden>Play gallery</button>
         </figcaption>
       </figure>
     </section>

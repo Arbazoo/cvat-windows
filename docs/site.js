@@ -39,8 +39,19 @@ header.addEventListener("keydown", (event) => {
   }
 });
 
-const galleryVideos = [...document.querySelectorAll(".gallery video")];
+const galleryTrack = document.getElementById("gallery-track");
+const galleryViewport = galleryTrack.parentElement;
 const galleryToggle = document.getElementById("gallery-toggle");
+const repeatedSequence = galleryTrack.firstElementChild.cloneNode(true);
+repeatedSequence.hidden = true;
+repeatedSequence.inert = true;
+repeatedSequence.setAttribute("aria-hidden", "true");
+galleryTrack.append(repeatedSequence);
+
+const galleryVideos = [...galleryTrack.querySelectorAll("video")];
+const nearbyVideos = new Set();
+let galleryPlaying = false;
+
 const toolDemo = document.getElementById("tool-demo");
 const tools = document.querySelector(".showcase-tools");
 const toolButtons = [...tools.querySelectorAll("button")];
@@ -49,30 +60,39 @@ function autoplayAllowed() {
   return !reducedMotion.matches && !navigator.connection?.saveData;
 }
 
-function updateGalleryToggle() {
-  galleryToggle.textContent = galleryVideos.some((video) => !video.paused) ? "Pause gallery" : "Play gallery";
+function updateGalleryVideo(video) {
+  if (!galleryPlaying || !nearbyVideos.has(video)) {
+    video.pause();
+    return;
+  }
+  if (!video.getAttribute("src")) video.src = video.dataset.src;
+  if (video.paused) video.play().catch(() => {});
 }
 
-function playGallery() {
-  for (const video of galleryVideos) {
-    if (!video.getAttribute("src")) video.src = video.dataset.src;
-    video.play().catch(updateGalleryToggle);
+function setGalleryPlaying(playing) {
+  if (playing && repeatedSequence.hidden) {
+    galleryViewport.scrollLeft = 0;
+    repeatedSequence.hidden = false;
+    galleryViewport.classList.add("is-looping");
   }
+  galleryPlaying = playing;
+  galleryTrack.classList.toggle("is-playing", playing);
+  galleryToggle.textContent = playing ? "Pause gallery" : "Play gallery";
+  galleryVideos.forEach(updateGalleryVideo);
 }
+
+const galleryObserver = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    if (isIntersecting) nearbyVideos.add(target);
+    else nearbyVideos.delete(target);
+    updateGalleryVideo(target);
+  }
+}, { root: galleryViewport, rootMargin: "0px 280px" });
+galleryVideos.forEach((video) => galleryObserver.observe(video));
 
 galleryToggle.hidden = false;
-for (const video of galleryVideos) {
-  video.addEventListener("play", updateGalleryToggle);
-  video.addEventListener("pause", updateGalleryToggle);
-}
-galleryToggle.addEventListener("click", () => {
-  if (galleryVideos.some((video) => !video.paused)) {
-    galleryVideos.forEach((video) => video.pause());
-  } else {
-    playGallery();
-  }
-});
-if (autoplayAllowed()) playGallery();
+galleryToggle.addEventListener("click", () => setGalleryPlaying(!galleryPlaying));
+if (autoplayAllowed()) setGalleryPlaying(true);
 
 tools.hidden = false;
 for (const button of toolButtons) {
@@ -97,7 +117,7 @@ const toolObserver = new IntersectionObserver(([entry]) => {
 toolObserver.observe(toolDemo);
 reducedMotion.addEventListener("change", (event) => {
   if (event.matches) {
-    galleryVideos.forEach((video) => video.pause());
+    setGalleryPlaying(false);
     toolDemo.pause();
   }
 });
