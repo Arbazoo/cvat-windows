@@ -11,9 +11,9 @@ from windows_dependencies import DEPENDENCIES, DOWNLOAD_MARKER
 
 ROOT_FILES = (
     "LICENSE", "README.md", "THIRD_PARTY_NOTICES.md", "Start-CVAT.ps1",
-    "run-cvat.py", "windows_dependencies.py",
+    "run-cvat.py", "windows_dependencies.py", "docs/packaging.md",
 )
-TREES = ("docs", "runtime", "server", "web")
+TREES = ("runtime", "server", "web")
 REQUIRED = (
     "runtime/python/python.exe", "runtime/postgres/bin/initdb.exe",
     "runtime/redis/redis-server.exe", "runtime/opa.exe", "server/manage.py", "web/index.html",

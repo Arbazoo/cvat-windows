@@ -4,6 +4,8 @@
 
 A community Windows distribution of [CVAT](https://github.com/cvat-ai/cvat) for labeling images and video. It runs CVAT, PostgreSQL, Redis, and Open Policy Agent as native Windows processes, with no Docker, WSL, or virtual machine required.
 
+[Project website](https://arbazoo.github.io/cvat-windows/)
+
 ## Install and run
 
 Use 64-bit Windows 11 (x64), a writable folder with at least 3 GB available, and an internet connection for first launch. Setup downloads several pinned dependencies directly from their upstream distributors.

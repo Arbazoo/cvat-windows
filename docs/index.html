@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CVAT for Windows | Native Image and Video Annotation</title>
+  <meta name="description" content="Run CVAT on Windows 11 x64 for local image and video annotation. Download the portable Windows release, extract it, and start CVAT from PowerShell.">
+  <meta name="theme-color" content="#0b1018">
+  <link rel="canonical" href="https://arbazoo.github.io/cvat-windows/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CVAT for Windows">
+  <meta property="og:title" content="CVAT for Windows">
+  <meta property="og:description" content="A portable Windows distribution of CVAT for local image and video annotation.">
+  <meta property="og:url" content="https://arbazoo.github.io/cvat-windows/">
+  <meta property="og:image" content="https://arbazoo.github.io/cvat-windows/assets/cvat-windows-social.webp">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="380">
+  <meta property="og:image:alt" content="CVAT for Windows with a preview of bounding-box annotation">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/favicon.png" type="image/png">
+  <link rel="preload" href="./assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./site.css">
+  <script src="./site.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "CVAT for Windows",
+      "url": "https://arbazoo.github.io/cvat-windows/",
+      "downloadUrl": "https://github.com/Arbazoo/cvat-windows/releases/latest/download/CVAT-Windows-x64.zip",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Windows 11 x64",
+      "description": "A community Windows distribution of CVAT for local image and video annotation."
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="./" aria-label="CVAT for Windows home">
+        <img src="./assets/favicon.png" alt="" width="34" height="34">
+        <span>CVAT <span class="brand-platform">for Windows</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#installation">Installation</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="github-link" href="https://github.com/Arbazoo/cvat-windows">
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="platform-mark" aria-hidden="true"></span> Windows 11 · x64</p>
+        <h1 id="hero-title">Run CVAT on <span>Windows.</span></h1>
+        <p class="hero-description">Label images and video on your PC. CVAT and its services run directly on Windows.</p>
+        <div class="hero-actions">
+          <a class="download-button" href="https://github.com/Arbazoo/cvat-windows/releases/latest/download/CVAT-Windows-x64.zip">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m-4-4 4 4 4-4M5 16v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download Windows ZIP
+          </a>
+          <a class="setup-link" href="#installation">View setup <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="hero-meta">Portable ZIP <span aria-hidden="true">·</span> <a href="https://github.com/Arbazoo/cvat-windows/releases/latest">Release notes &amp; checksum</a></p>
+      </div>
+
+      <figure class="demo">
+        <div class="demo-screen">
+          <video id="annotation-demo" width="996" height="560" poster="./assets/annotation-demo.webp" preload="none" muted loop playsinline aria-label="Illustration of annotating a car and a person with bounding boxes">
+            <source src="./assets/annotation-demo.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption class="demo-caption">
+          <div class="demo-label"><span aria-hidden="true"></span> Bounding-box annotation demo</div>
+          <button class="demo-toggle" id="demo-toggle" type="button" aria-controls="annotation-demo" hidden>Play demo</button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <div class="requirements container" aria-label="System requirements">
+      <dl>
+        <div><dt>Operating system</dt><dd>Windows 11 x64</dd></div>
+        <div><dt>Disk space</dt><dd>At least 3 GB free</dd></div>
+        <div><dt>Connection</dt><dd>Internet on first launch</dd></div>
+      </dl>
+    </div>
+
+    <section class="section container" id="installation" aria-labelledby="install-title">
+      <div class="section-intro">
+        <h2 id="install-title">Install and run</h2>
+        <p>First launch downloads pinned dependencies, sets up an empty database, and generates your local administrator password.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-index" aria-hidden="true">01</span>
+          <h3>Extract the ZIP</h3>
+          <p>Download the Windows release and extract it to a folder where you can write files.</p>
+          <a class="inline-link" href="https://github.com/Arbazoo/cvat-windows/releases/latest">Open the release <span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <span class="step-index" aria-hidden="true">02</span>
+          <h3>Start CVAT</h3>
+          <p>Open PowerShell in the extracted <code>CVAT-Windows</code> folder and run the launcher.</p>
+          <div class="command">
+            <code id="launch-command">.\Start-CVAT.ps1</code>
+            <button type="button" id="copy-command" hidden>Copy</button>
+          </div>
+          <span class="sr-only" id="copy-status" role="status"></span>
+        </li>
+        <li>
+          <span class="step-index" aria-hidden="true">03</span>
+          <h3>Sign in</h3>
+          <p>When PowerShell says CVAT is ready, open <a href="http://localhost:3000/">localhost:3000</a>. Sign in as <code>cvatadmin</code> with the password in <code>state\admin-password</code>.</p>
+        </li>
+      </ol>
+      <p class="session-note">Keep the PowerShell window open while working. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to stop CVAT.</p>
+    </section>
+
+    <section class="faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <div class="section-intro">
+          <h2 id="faq-title">FAQ</h2>
+          <p>More setup details and troubleshooting are in the <a href="https://github.com/Arbazoo/cvat-windows#data-and-troubleshooting">project README</a>.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Do I need Docker or WSL?</summary>
+            <p>The launcher starts CVAT, PostgreSQL, Redis, and Open Policy Agent as native Windows processes. Open CVAT in your browser on the same PC.</p>
+          </details>
+          <details>
+            <summary>What if PowerShell blocks the launcher?</summary>
+            <p>In the folder you extracted from the GitHub release, run <code>Unblock-File -LiteralPath .\Start-CVAT.ps1</code>, then start CVAT again.</p>
+          </details>
+          <details>
+            <summary>Where are my annotations and uploads stored?</summary>
+            <p>The <code>state\</code> folder holds your database, uploads, and local credentials. Stop CVAT before backing it up and keep the backup private.</p>
+          </details>
+          <details>
+            <summary>Which CVAT build is included?</summary>
+            <p>The current Windows release includes a CVAT 2.84.1 development snapshot configured for local use. See the <a href="https://github.com/Arbazoo/cvat-windows#scope">README scope</a> for feature availability.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        <span class="footer-name">CVAT for Windows</span>
+        <p>Community distribution of <a href="https://github.com/cvat-ai/cvat">CVAT</a>.</p>
+      </div>
+      <nav aria-label="Project links">
+        <a href="https://github.com/Arbazoo/cvat-windows">Source</a>
+        <a href="https://github.com/Arbazoo/cvat-windows/releases">Releases</a>
+        <a href="https://github.com/Arbazoo/cvat-windows/issues">Issues</a>
+        <a href="https://github.com/Arbazoo/cvat-windows/blob/main/LICENSE">License</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
