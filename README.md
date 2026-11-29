@@ -1,10 +1,12 @@
 # CVAT for Windows
 
+Run [CVAT](https://github.com/cvat-ai/cvat) natively on Windows 11 x64 without Docker or WSL. Use the portable ZIP to annotate images and video locally on your PC.
+
+[**Download CVAT for Windows (x64 ZIP)**](https://github.com/Arbazoo/cvat-windows/releases/latest/download/CVAT-Windows-x64.zip) · [Installation instructions](#install-and-run) · [Project website](https://arbazoo.github.io/cvat-windows/)
+
 ![CVAT for Windows with an animated car and person annotation demo](https://raw.githubusercontent.com/Arbazoo/cvat-windows/main/assets/readme/banner.gif?v=2)
 
-A community Windows distribution of [CVAT](https://github.com/cvat-ai/cvat) for labeling images and video. It runs CVAT, PostgreSQL, Redis, and Open Policy Agent as native Windows processes, with no Docker, WSL, or virtual machine required.
-
-[Project website](https://arbazoo.github.io/cvat-windows/)
+This community distribution starts CVAT, PostgreSQL, Redis, and Open Policy Agent as native Windows processes.
 
 ## Install and run
 
