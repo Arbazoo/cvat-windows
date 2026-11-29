@@ -1,31 +1,106 @@
-const video = document.getElementById("annotation-demo");
-const demoToggle = document.getElementById("demo-toggle");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const header = document.getElementById("site-header");
+const hero = document.getElementById("overview");
+const announcement = document.getElementById("announcement");
+const closeAnnouncement = announcement.querySelector("button");
+const menu = document.querySelector(".menu-toggle");
+const nav = document.getElementById("nav-links");
 
-function updateDemoButton() {
-  demoToggle.textContent = video.paused ? "Play demo" : "Pause demo";
+function updateHeader() {
+  header.classList.toggle("is-light", hero.getBoundingClientRect().bottom <= header.offsetHeight);
 }
 
-function playDemo() {
-  video.play().catch(updateDemoButton);
+closeAnnouncement.hidden = false;
+closeAnnouncement.addEventListener("click", () => {
+  announcement.hidden = true;
+  header.querySelector(".brand").focus();
+  updateHeader();
+});
+window.addEventListener("scroll", updateHeader, { passive: true });
+window.addEventListener("resize", updateHeader);
+updateHeader();
+
+function setMenu(open) {
+  nav.classList.toggle("is-open", open);
+  menu.setAttribute("aria-expanded", String(open));
+  menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
 }
 
-demoToggle.hidden = false;
-demoToggle.addEventListener("click", () => {
-  if (video.paused) {
-    playDemo();
-  } else {
-    video.pause();
+menu.hidden = false;
+menu.closest(".navbar").classList.add("is-enhanced");
+menu.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+nav.addEventListener("click", (event) => {
+  if (event.target.closest("a")) setMenu(false);
+});
+header.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && nav.classList.contains("is-open")) {
+    setMenu(false);
+    menu.focus();
   }
 });
-video.addEventListener("play", updateDemoButton);
-video.addEventListener("pause", updateDemoButton);
-reducedMotion.addEventListener("change", (event) => {
-  if (event.matches) video.pause();
-});
-if (!reducedMotion.matches && !navigator.connection?.saveData) {
-  playDemo();
+
+const galleryVideos = [...document.querySelectorAll(".gallery video")];
+const galleryToggle = document.getElementById("gallery-toggle");
+const toolDemo = document.getElementById("tool-demo");
+const tools = document.querySelector(".showcase-tools");
+const toolButtons = [...tools.querySelectorAll("button")];
+
+function autoplayAllowed() {
+  return !reducedMotion.matches && !navigator.connection?.saveData;
 }
+
+function updateGalleryToggle() {
+  galleryToggle.textContent = galleryVideos.some((video) => !video.paused) ? "Pause gallery" : "Play gallery";
+}
+
+function playGallery() {
+  for (const video of galleryVideos) {
+    if (!video.getAttribute("src")) video.src = video.dataset.src;
+    video.play().catch(updateGalleryToggle);
+  }
+}
+
+galleryToggle.hidden = false;
+for (const video of galleryVideos) {
+  video.addEventListener("play", updateGalleryToggle);
+  video.addEventListener("pause", updateGalleryToggle);
+}
+galleryToggle.addEventListener("click", () => {
+  if (galleryVideos.some((video) => !video.paused)) {
+    galleryVideos.forEach((video) => video.pause());
+  } else {
+    playGallery();
+  }
+});
+if (autoplayAllowed()) playGallery();
+
+tools.hidden = false;
+for (const button of toolButtons) {
+  button.addEventListener("click", () => {
+    if (button.getAttribute("aria-pressed") === "true") return;
+    for (const candidate of toolButtons) {
+      candidate.setAttribute("aria-pressed", String(candidate === button));
+    }
+    toolDemo.poster = button.dataset.poster;
+    toolDemo.src = button.dataset.src;
+    toolDemo.setAttribute("aria-label", button.textContent);
+    toolDemo.load();
+    if (autoplayAllowed()) toolDemo.play().catch(() => {});
+  });
+}
+
+const toolObserver = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  toolObserver.disconnect();
+  if (autoplayAllowed()) toolDemo.play().catch(() => {});
+});
+toolObserver.observe(toolDemo);
+reducedMotion.addEventListener("change", (event) => {
+  if (event.matches) {
+    galleryVideos.forEach((video) => video.pause());
+    toolDemo.pause();
+  }
+});
 
 const copy = document.getElementById("copy-command");
 const command = document.getElementById("launch-command");
